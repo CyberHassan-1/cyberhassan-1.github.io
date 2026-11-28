@@ -8,7 +8,7 @@
 <style>
 :root{
   --night:#060914;--deep:#0E1B4A;--lapis:#1B3F9A;--turq:#2AA6A0;--gold:#E3AA3E;--gold2:#F4D27F;--clay:#B5603A;--brick:#5A3223;--sand:#F1E4C8;
-  --muted:rgba(241,228,200,.76);--line:rgba(227,170,62,.3);--glass:rgba(6,9,20,.66);
+  --muted:rgba(241,228,200,.76);--line:rgba(227,170,62,.3);--glass:linear-gradient(180deg,rgba(13,21,50,.9),rgba(6,10,24,.92));
   --display:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
   --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -25,7 +25,7 @@ img{max-width:100%}
 button{font:inherit;color:inherit}
 
 /* stage */
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.4s ease}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;opacity:0;transition:opacity 1.4s ease}
 .ready #gl{opacity:1}
 .veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:
   radial-gradient(130% 100% at 50% 45%,transparent 45%,rgba(6,9,20,.5) 100%),
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* bar */
-.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;background:linear-gradient(180deg,rgba(6,9,20,.82),rgba(6,9,20,.35));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(227,170,62,.16);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;background:linear-gradient(180deg,rgba(6,9,20,.82),rgba(6,9,20,.35));border-bottom:1px solid rgba(227,170,62,.16);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .bar .in{max-width:1180px;margin-inline:auto;display:flex;align-items:center;gap:14px;padding-block:9px}
 .logo{display:flex;align-items:center;gap:10px;font:600 1.05rem var(--display);color:var(--gold2)}
 .logo img{width:34px;height:34px;border-radius:22%;display:block}
@@ -65,31 +65,32 @@ main{position:relative;z-index:2}
 .hero{align-items:center}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(6,9,20,.5),rgba(6,9,20,0) 58%);pointer-events:none}
 .hero>.in{position:relative}
-.hello{display:inline-flex;align-items:center;gap:.6em;margin:0 0 1rem;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(6,9,20,.5);font-size:.9rem;color:var(--muted);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.hello i{width:.55em;height:.55em;border-radius:50%;background:var(--turq);box-shadow:0 0 0 0 rgba(42,166,160,.7);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 .7em rgba(42,166,160,0)}100%{box-shadow:0 0 0 0 rgba(42,166,160,0)}}
+.hello{display:inline-flex;align-items:center;gap:.6em;margin:0 0 1rem;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(6,9,20,.5);font-size:.9rem;color:var(--muted);}
+.hello i{width:.55em;height:.55em;border-radius:50%;background:var(--turq);position:relative}
+.hello i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--turq);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(2.6);opacity:0}}
 .name{margin:.05em 0 .15em;display:flex;direction:ltr;justify-content:flex-end;font:700 clamp(3rem,15.5vw,7.6rem)/1 var(--display);color:var(--sand);text-shadow:0 6px 44px rgba(0,0,0,.7);user-select:none;-webkit-user-select:none;cursor:default}
 .name .lt{display:inline-flex;flex-direction:column;align-items:center;min-width:.1em}
 .name .ch{display:block;transition:color .4s,text-shadow .4s}
 .name .sg{display:block;width:.34em;height:.43em;margin-top:.07em;color:var(--gold);opacity:.55;overflow:visible}
 .name.wave .ch{animation:lift .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*85ms)}
 .name.wave .sg{animation:glyph 1.1s ease both;animation-delay:calc(var(--i)*85ms)}
-@keyframes lift{0%{transform:none}35%{transform:translateY(-.13em);color:var(--gold2);text-shadow:0 0 .35em rgba(244,210,127,.6),0 6px 44px rgba(0,0,0,.7)}100%{transform:none}}
-@keyframes glyph{0%{opacity:.55;transform:none}35%{opacity:1;transform:translateY(.07em) scale(1.32);filter:drop-shadow(0 0 .3em rgba(244,210,127,.9))}100%{opacity:.55;transform:none}}
+@keyframes lift{0%{transform:none}35%{transform:translateY(-.13em)}100%{transform:none}}
+@keyframes glyph{0%{opacity:.55;transform:none}35%{opacity:1;transform:translateY(.07em) scale(1.32)}100%{opacity:.55;transform:none}}
 .headline{margin:1rem 0 .8rem;font:600 clamp(1.45rem,3.8vw,2.2rem)/1.35 var(--display);text-shadow:0 3px 30px rgba(0,0,0,.7)}
 .headline b{color:var(--gold2);font-weight:inherit}
 .lead{margin:0 0 1.6rem;max-width:34rem;color:rgba(241,228,200,.92);text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 18px rgba(0,0,0,.85)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:.5em;padding:.78rem 1.5rem;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;font:600 1rem var(--body);box-shadow:0 10px 30px -10px rgba(227,170,62,.6);transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(227,170,62,.75)}
-.btn.ghost{background:rgba(6,9,20,.5);color:var(--gold2);border:1px solid var(--gold);box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn.ghost{background:rgba(6,9,20,.5);color:var(--gold2);border:1px solid var(--gold);box-shadow:none;}
 .btn.ghost:hover{background:rgba(227,170,62,.14)}
 .cue{position:absolute;bottom:22px;left:50%;width:22px;height:36px;border:1.5px solid var(--line);border-radius:12px;translate:-50% 0;opacity:.8}
 .cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold2);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
 /* cards */
-.card{position:relative;background:var(--glass);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(244,210,127,.12)}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(244,210,127,.12)}
 .card::before{content:"";position:absolute;inset-inline:22px;top:-8px;height:8px;background:repeating-linear-gradient(90deg,rgba(227,170,62,.8) 0 9px,transparent 9px 18px)}
 .card h3{margin:0 0 .55rem;font:600 clamp(1.35rem,3vw,1.85rem)/1.3 var(--display);color:var(--gold2);display:flex;align-items:center;flex-wrap:wrap;gap:.45em .7em}
 .card p{margin:0 0 .9rem;color:var(--muted)}
@@ -128,7 +129,7 @@ dd{margin:0;color:var(--sand);font-weight:500}
 
 /* wins */
 .wins{display:grid;gap:12px}
-.ac{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.ac{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .ac b{font:600 .88rem var(--mono);color:#1a1206;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:.45rem .85rem;border-radius:9px;direction:ltr;white-space:nowrap}
 .ac span{display:block;font:600 1.05rem/1.5 var(--display);color:var(--sand)}
 .ac small{display:block;margin-top:.15rem;color:var(--muted);font-size:.86rem;line-height:1.6}
@@ -152,7 +153,7 @@ dd{margin:0;color:var(--sand);font-weight:500}
 .soc a:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-2px)}
 .soc svg{width:18px;height:18px}
 .soc .ig{border-color:rgba(244,210,127,.55);color:var(--gold2)}
-.ft{position:relative;z-index:2;padding:22px max(16px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(227,170,62,.18);background:rgba(6,9,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ft{position:relative;z-index:2;padding:22px max(16px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(227,170,62,.18);background:rgba(6,9,20,.78);}
 .ft .in{max-width:1180px;margin-inline:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
 .ft img{width:26px;height:26px;border-radius:22%;vertical-align:middle;margin-inline-end:8px}
 
@@ -180,7 +181,7 @@ dd{margin:0;color:var(--sand);font-weight:500}
   .ab-t{display:contents}
   .ab-t>p{grid-column:2;grid-row:1;margin:0}
   .ab-t>dl{grid-column:1/-1;margin-top:.5rem}
-  .card{background:rgba(6,9,20,.78)}
+  .card{background:var(--glass)}
   .sg3{grid-template-columns:1fr}
   .rail{display:none}
   .about{grid-template-columns:104px 1fr}
@@ -194,7 +195,7 @@ dd{margin:0;color:var(--sand);font-weight:500}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ld svg,.cue::after,.hello i{animation:none}
+  .ld svg,.cue::after,.hello i::after{animation:none}
   .name.wave .ch,.name.wave .sg{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
 }
@@ -1504,9 +1505,9 @@ vec3 q=d*230.;float r=h31(floor(q));vec3 f=fract(q)-.5;float tw=.65+.35*sin(uTim
 vec3 q2=d*95.;float r2=h31(floor(q2)+7.);vec3 f2=fract(q2)-.5;col+=vec3(1.,.9,.76)*step(.9965,r2)*smoothstep(.5,0.,length(f2))*1.5*smoothstep(0.,.2,y);
 float m=dot(d,normalize(uMoon));float disc=smoothstep(.99962,.99972,m)*(.88+.12*nz((d-normalize(uMoon))*420.));col=mix(col,vec3(.96,.97,1.),disc);col+=vec3(.5,.62,.95)*(pow(max(m,0.),160.)*.6+pow(max(m,0.),22.)*.15);
 if(uLin>.5)col=pow(col,vec3(2.2));gl_FragColor=vec4(col,1.);if(uLin>.5)gl_FragColor=linearToOutputTexel(gl_FragColor);}` });
-  const sky = new T.Mesh(new T.SphereGeometry(450, 48, 24), skyMat); sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky);
+  const sky = new T.Mesh(new T.SphereGeometry(450, 48, 24), skyMat); sky.renderOrder = 100; sky.frustumCulled = false; scene.add(sky);
   const starTex = (() => { const c = mk(256, 256), x = c.getContext('2d'); x.translate(128, 128); const g = x.createRadialGradient(0, 0, 0, 0, 0, 40); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.3, 'rgba(255,238,200,.55)'); g.addColorStop(1, 'rgba(255,220,160,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 40, 0, 6.3); x.fill(); for (let i = 0; i < 8; i++) { x.save(); x.rotate(i * Math.PI / 4); const L = i % 2 ? 62 : 124, w = i % 2 ? 4 : 7; const gg = x.createLinearGradient(0, 0, L, 0); gg.addColorStop(0, 'rgba(255,240,205,.95)'); gg.addColorStop(1, 'rgba(255,230,170,0)'); x.fillStyle = gg; x.beginPath(); x.moveTo(0, -w); x.lineTo(L, 0); x.lineTo(0, w); x.fill(); x.restore(); } return new T.CanvasTexture(c); })();
-  const venus = new T.Sprite(new T.SpriteMaterial({ map: starTex, blending: T.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, fog: false, toneMapped: false })); venus.scale.set(60, 60, 1); venus.renderOrder = -9; scene.add(venus);
+  const venus = new T.Sprite(new T.SpriteMaterial({ map: starTex, blending: T.AdditiveBlending, depthWrite: false, transparent: true, fog: false, toneMapped: false })); venus.scale.set(60, 60, 1); venus.renderOrder = -9; scene.add(venus);
   const venusDir = new T.Vector3(.2, .3, -.93).normalize();
   /* image-based lighting from the sky + warm blobs */
   const pm = new T.PMREMGenerator(R), es = new T.Scene(); skyU.uLin.value = 1;
@@ -1519,10 +1520,11 @@ if(uLin>.5)col=pow(col,vec3(2.2));gl_FragColor=vec4(col,1.);if(uLin>.5)gl_FragCo
   const hemi = new T.HemisphereLight(0x6a8ae0, 0x2a2018, .34); scene.add(hemi);
   const moon = new T.DirectionalLight(0xb7cdff, 1.05); moon.position.set(40, 46, 44); moon.target.position.set(0, 4, 6); scene.add(moon, moon.target);
   moon.shadow.camera.left = moon.shadow.camera.bottom = -38; moon.shadow.camera.right = moon.shadow.camera.top = 38; moon.shadow.camera.near = 5; moon.shadow.camera.far = 140; moon.shadow.camera.updateProjectionMatrix(); moon.shadow.bias = -.0004; moon.shadow.normalBias = .05;
-  const setShadow = (on, size) => { R.shadowMap.enabled = !!on; R.shadowMap.type = T.PCFSoftShadowMap; moon.castShadow = !!on; if (on && moon.shadow.mapSize.x !== size) { moon.shadow.mapSize.set(size, size); if (moon.shadow.map) { moon.shadow.map.dispose(); moon.shadow.map = null; } } scene.traverse(o => { if (o.material) { [].concat(o.material).forEach(m => { m.needsUpdate = true; }); } }); };
+  let shOn = null;
+  const setShadow = (on, size) => { on = !!on; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; moon.castShadow = on; if (on && moon.shadow.mapSize.x !== size) { moon.shadow.mapSize.set(size, size); if (moon.shadow.map) { moon.shadow.map.dispose(); moon.shadow.map = null; } } if (shOn !== on) { shOn = on; R.shadowMap.enabled = on; scene.traverse(o => { if (o.material) { [].concat(o.material).forEach(m => { m.needsUpdate = true; }); } }); } };
   setShadow(q.shadow, q.shadowSize || 2048);
   const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-  const glazes = [mFac, mSide, mLion, mBlue]; const setLite = on => { glazes.forEach(m => { m.clearcoat = on ? 0 : .9; m.needsUpdate = true; }); };
+  const glazes = [mFac, mSide, mLion, mBlue]; let liteOn = null; const setLite = on => { on = !!on; if (liteOn === on) return; liteOn = on; glazes.forEach(m => { m.clearcoat = on ? 0 : .9; m.needsUpdate = true; }); };
   let prevT = 0;
   function update(t, cam) {
     const dt = Math.max(0, Math.min(.1, t - prevT)); prevT = t; skyU.uTime.value = t;
@@ -1557,7 +1559,7 @@ R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.to
 /* ---- quality ---- */
 const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
 let maxTier = (mem <= 2 || cores <= 2) ? 1 : (touch || innerWidth < 820) ? 2 : 3; if (reduce) maxTier = Math.min(maxTier, 2); if (qs.get('tier')) maxTier = +qs.get('tier');
-let tier = maxTier; const DPR = { 3: 2, 2: 1.5, 1: 1 }, NAME = { 3: 'HIGH', 2: 'MID', 1: 'LITE' };
+let tier = maxTier; const DPR = { 3: 1.5, 2: 1.25, 1: 1 }, NAME = { 3: 'HIGH', 2: 'MID', 1: 'LITE' };
 const QUAL = { 3: { ppm: touch ? 96 : 120, tile: 512, shadow: true, shadowSize: 2048, aniso: 8 }, 2: { ppm: 84, tile: 512, shadow: true, shadowSize: 1024, aniso: 4 }, 1: { ppm: 64, tile: 256, shadow: false, shadowSize: 512, aniso: 2 } };
 const still = reduce;
 /* ---- camera path (metres; gate at origin, facing +z) ---- */
@@ -1611,7 +1613,7 @@ function applyTier(t) {
   if (t >= 2) { if (!comp) { try { const rt = new T.WebGLMultisampleRenderTarget(W_ * dpr | 0, H_ * dpr | 0, { format: T.RGBAFormat, encoding: T.sRGBEncoding }); rt.samples = 4; comp = new T.EffectComposer(R, rt); comp.addPass(new T.RenderPass(W.scene, cam)); bloom = new T.UnrealBloomPass(new T.Vector2(W_, H_), .3, .55, .9); bloom.basic.toneMapped = false; comp.addPass(bloom); } catch (e) { comp = null; } } if (comp) { comp.setPixelRatio(dpr); comp.setSize(W_, H_); } }
   html.classList.toggle('lowfx', t < 3); need = true;
 }
-function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; if (w === W_ && h === H_ && W) return; W_ = w; H_ = h; if (W) applyTier(tier); need = true; kick(); }
+function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; if (w === W_ && h === H_ && W) return; W_ = w; H_ = h; if (W) { R.setSize(W_, H_, false); if (comp) comp.setSize(W_, H_); } need = true; kick(); }
 function render() { if (comp && tier >= 2) comp.render(); else R.render(W.scene, cam); }
 /* ---- loop + adaptive quality ---- */
 let last = 0, acc = [], warm = 0, good = 0, hold = 0, refresh = 60, fpsNow = 0; const chip = doc.getElementById('fps');
@@ -1626,7 +1628,7 @@ function loop(now) {
   const moving = Math.abs(uT - uS) > 1e-3 || need; need = false;
   if (!still) {
     acc.push(dt * 1000); if (acc.length >= 60) { const m = acc.reduce((a, b) => a + b, 0) / acc.length; fpsNow = 1000 / m; acc.length = 0; warm++; if (warm === 3) refresh = clamp(Math.round(fpsNow / 15) * 15, 30, 144);
-      if (warm > 3 && now > hold && !qs.get('tier')) { if (fpsNow < Math.min(refresh, 60) * .66 && tier > 1) { applyTier(tier - 1); hold = now + 3500; good = 0; } else if (fpsNow > refresh * .93 && tier < maxTier) { if (++good >= 6) { applyTier(tier + 1); hold = now + 3500; good = 0; } } else good = 0; }
+      if (warm > 3 && now > hold && !qs.get('tier')) { if (fpsNow < Math.min(refresh, 60) * .66 && tier > 1) { applyTier(tier - 1); hold = now + 3500; good = 0; } else good = 0; }
       if (chip) chip.textContent = Math.round(fpsNow) + ' FPS · ' + NAME[tier]; }
     kick();
   } else if (moving) kick();
@@ -1634,7 +1636,9 @@ function loop(now) {
 function kick() { if (!running && !doc.hidden) { running = true; requestAnimationFrame(loop); } }
 function init() {
   try { W = G.buildWorld(R, QUAL[tier]); } catch (e) { console.error(e); html.classList.add('nogl'); return; }
-  measure(); resize(); applyTier(tier); last = performance.now(); kick();
+  measure(); resize(); applyTier(tier);
+  try { const seen = new Set(); W.scene.traverse(o => { [].concat(o.material || []).forEach(m => { for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); R.initTexture(v); } } }); }); place(0); R.compile(W.scene, cam); render(); } catch (e) { }
+  last = performance.now(); kick();
   GATE.W = W; GATE.renderAt = (u, w, h, t) => { uS = uT = u; if (w) { W_ = w; H_ = h; R.setPixelRatio(1); R.setSize(w, h, false); if (comp) { comp.setPixelRatio(1); comp.setSize(w, h); } } const tt = t || 3; for (let i = 0; i < 12; i++) { place(tt + i * .1); W.update(tt + i * .1, cam); } render(); };
   GATE.measure = measure;
 }
